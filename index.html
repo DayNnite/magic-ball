@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Magic Eight Ball</title>
+</head>
+<body>
+  <h1>Magic Eight Ball</h1>
+  <button id="askButton">Ask the Magic Eight Ball</button>
+  <p id="answer">Shake me.</p>
+
+  <script>
+    const answers = [
+      "Signs point to yes.",
+      "Ask again later.",
+      "Outlook not so good.",
+      "Without a doubt.",
+      "Concentrate and ask again.",
+      "My sources say no.",
+      "It is decidedly so.",
+      "Better not tell you now."
+    ];
+
+    const button = document.getElementById("askButton");
+    const answerText = document.getElementById("answer");
+
+    button.addEventListener("click", () => {
+      let again = true;
+
+      while (again) {
+        let question = prompt("Ask the Magic Eight Ball a yes/no question:");
+        let randomIndex = Math.floor(Math.random() * answers.length);
+        let response = answers[randomIndex];
+
+        answerText.textContent = response;
+        alert(response);
+
+        again = confirm("Would you like to ask another question?");
+      }
+    });
+  </script>
+</body>
+</html>
